@@ -80,9 +80,9 @@ A typical task:
 
 ```text
 1. hyperv_vm_list()
-2. hyperv_credential_set(vm="HuanYu", username="HuanYu")   # once; password may be blank
-3. hyperv_exec(vm="HuanYu", command="Get-Date")
-4. hyperv_vm_stop(vm="HuanYu", mode="shutdown")
+2. hyperv_credential_set(vm="MyVM", username="Administrator")   # once; password may be blank
+3. hyperv_exec(vm="MyVM", command="Get-Date")
+4. hyperv_vm_stop(vm="MyVM", mode="shutdown")
 ```
 
 Host-side work uses the other tool:

@@ -84,9 +84,9 @@ dsh plugin --profile <profile> add link:<本仓库绝对路径>
 
 ```text
 1. hyperv_vm_list()                          → 看有哪些 VM、心跳状态、有没有凭据
-2. hyperv_credential_set(vm="HuanYu", username="HuanYu")   → 首次配置（密码可为空）
-3. hyperv_exec(vm="HuanYu", command="Get-Date")            → 在客机里执行
-4. hyperv_vm_stop(vm="HuanYu", mode="shutdown")            → 用完关机
+2. hyperv_credential_set(vm="MyVM", username="Administrator")   → 首次配置（密码可为空）
+3. hyperv_exec(vm="MyVM", command="Get-Date")            → 在客机里执行
+4. hyperv_vm_stop(vm="MyVM", mode="shutdown")            → 用完关机
 ```
 
 宿主机侧的操作走另一个工具：

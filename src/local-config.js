@@ -22,7 +22,7 @@
  * purpose. That document's record keys must match `/^[a-z][a-z0-9-]*$/` per segment, and
  * a violation fails the whole `credentials` plugin at boot, taking every plugin that
  * injects it down with it. Hyper-V VM names are user-chosen and routinely contain
- * capitals or CJK characters (`HuanYu`, `Windows11-个人`), so a VM name is not a legal
+ * capitals or CJK characters (`MyVM`, `Win11-测试`), so a VM name is not a legal
  * key segment and never will be. A file this plugin owns imposes no such rule.
  */
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'

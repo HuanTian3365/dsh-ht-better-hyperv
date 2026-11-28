@@ -7,7 +7,7 @@
  * convenience:
  *
  *   - VM names are user-chosen. The harness-wide document addresses every record by a
- *     key whose segments must match `/^[a-z][a-z0-9-]*$/`; `HuanYu` and `Windows11-个人`
+ *     key whose segments must match `/^[a-z][a-z0-9-]*$/`; `MyVM` and `Win11-测试`
  *     are both illegal there, and an illegal key does not degrade — it fails the whole
  *     `credentials` plugin during boot loading, which in turn leaves eleven dependent
  *     plugins waiting and stops DSH from starting at all.
