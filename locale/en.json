@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Hyper-V virtual machines",
+    "description": "List Hyper-V virtual machines with their power state and guest heartbeat, control their power state, run elevated PowerShell on the host, and run administrator PowerShell inside a guest. Listing, lifecycle and host-side execution need no guest operating system. Credentials are held by the plugin instead of being re-requested every time."
+  }
+}

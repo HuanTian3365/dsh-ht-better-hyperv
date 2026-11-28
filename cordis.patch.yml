@@ -1,0 +1,3 @@
+- insert:
+    - id: dsh-ht-better-hyperv
+      name: '@local/dsh-ht-better-hyperv'

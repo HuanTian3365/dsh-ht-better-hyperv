@@ -1,0 +1,28 @@
+{
+  "name": "@local/dsh-ht-better-hyperv",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Operate Hyper-V virtual machines from DSH: list state and guest heartbeat, control lifecycle, run elevated PowerShell on the host, and run administrator PowerShell inside a guest that has a live operating system. Host-side tools need no guest OS.",
+  "exports": {
+    ".": "./index.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
