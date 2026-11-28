@@ -37,13 +37,23 @@ The timeout difference is mechanical, not a defect: a host script is started by 
 
 ## Install
 
+### From npm (recommended)
+
+```sh
+dsh plugin --profile <profile> add @huantian/dsh-ht-better-hyperv
+```
+
+Replace `<profile>` with your profile name (`desktop` for the Desktop app, usually `web` for the `dsh web` CLI).
+
+Prebuilt, so it installs without a build-approval step.
+
 ### From GitHub
 
 ```sh
 dsh plugin --profile <profile> add github:HuanTian3365/dsh-ht-better-hyperv
 ```
 
-Replace `<profile>` with your profile name (`desktop` for the Desktop app, usually `web` for the `dsh web` CLI).
+Use this to track the latest commit; it installs from source.
 
 ### From a local checkout (link install, edits take effect immediately)
 

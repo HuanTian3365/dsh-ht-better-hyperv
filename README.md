@@ -37,15 +37,25 @@
 
 ## 安装
 
-### 方式一：从 GitHub 安装
+### 方式一：从 npm 安装（推荐）
+
+```sh
+dsh plugin --profile <profile> add @huantian/dsh-ht-better-hyperv
+```
+
+`<profile>` 换成你的 profile 名（Desktop 版是 `desktop`，命令行 `dsh web` 通常是 `web`）。
+
+预构建包，装完即用，不触发构建授权。
+
+### 方式二：从 GitHub 安装
 
 ```sh
 dsh plugin --profile <profile> add github:HuanTian3365/dsh-ht-better-hyperv
 ```
 
-`<profile>` 换成你的 profile 名（Desktop 版是 `desktop`，命令行 `dsh web` 通常是 `web`）。
+适合想跟进最新提交的情况，装的是源码。
 
-### 方式二：本地源码（link 安装，改代码即时生效）
+### 方式三：本地源码（link 安装，改代码即时生效）
 
 ```sh
 dsh plugin --profile <profile> add link:<本仓库绝对路径>
