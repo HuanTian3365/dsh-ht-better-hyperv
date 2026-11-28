@@ -40,7 +40,7 @@ The timeout difference is mechanical, not a defect: a host script is started by 
 ### From GitHub
 
 ```sh
-dsh plugin --profile <profile> add github:<owner>/dsh-ht-better-hyperv
+dsh plugin --profile <profile> add github:HuanTian3365/dsh-ht-better-hyperv
 ```
 
 Replace `<profile>` with your profile name (`desktop` for the Desktop app, usually `web` for the `dsh web` CLI).
@@ -193,7 +193,7 @@ Every call leaves a line in `logs\hyperv-*.log` with timing, exit code and error
 
 ## Contributing
 
-- Issues and suggestions: [GitHub Issues](https://github.com/<owner>/dsh-ht-better-hyperv/issues)
+- Issues and suggestions: [GitHub Issues](https://github.com/HuanTian3365/dsh-ht-better-hyperv/issues)
 - Documentation is split: this README for users, [`docs/architecture.md`](docs/architecture.md) for maintainers
 
 ## License

@@ -40,7 +40,7 @@
 ### 方式一：从 GitHub 安装
 
 ```sh
-dsh plugin --profile <profile> add github:<owner>/dsh-ht-better-hyperv
+dsh plugin --profile <profile> add github:HuanTian3365/dsh-ht-better-hyperv
 ```
 
 `<profile>` 换成你的 profile 名（Desktop 版是 `desktop`，命令行 `dsh web` 通常是 `web`）。
@@ -197,7 +197,7 @@ DSH 会话（受限令牌）
 
 ## 反馈与贡献
 
-- 问题与建议：[GitHub Issues](https://github.com/<owner>/dsh-ht-better-hyperv/issues)
+- 问题与建议：[GitHub Issues](https://github.com/HuanTian3365/dsh-ht-better-hyperv/issues)
 - 本插件的文档分两份：README（用户向）与 [docs/architecture.md](docs/architecture.md)（维护者向）
 
 ## 许可证

@@ -4,6 +4,22 @@
   "private": true,
   "type": "module",
   "description": "Operate Hyper-V virtual machines from DSH: list state and guest heartbeat, control lifecycle, run elevated PowerShell on the host, and run administrator PowerShell inside a guest that has a live operating system. Host-side tools need no guest OS.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/HuanTian3365/dsh-ht-better-hyperv.git"
+  },
+  "homepage": "https://github.com/HuanTian3365/dsh-ht-better-hyperv#readme",
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "hyperv",
+    "virtual-machine",
+    "windows",
+    "powershell"
+  ],
   "exports": {
     ".": "./index.js",
     "./locale/*.json": "./locale/*.json",
