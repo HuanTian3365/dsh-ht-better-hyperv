@@ -1,5 +1,5 @@
 {
-  "name": "@huantian3365/dsh-ht-better-hyperv",
+  "name": "@huantian/dsh-ht-better-hyperv",
   "version": "0.1.0",
   "type": "module",
   "description": "Operate Hyper-V virtual machines from DSH: list state and guest heartbeat, control lifecycle, run elevated PowerShell on the host, and run administrator PowerShell inside a guest that has a live operating system. Host-side tools need no guest OS.",
