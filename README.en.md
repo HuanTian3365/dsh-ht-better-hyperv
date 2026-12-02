@@ -1,5 +1,12 @@
 # dsh-ht-better-hyperv
 
+[![npm](https://img.shields.io/npm/v/@huantian%2Fdsh-ht-better-hyperv?logo=npm&label=npm)](https://www.npmjs.com/package/@huantian/dsh-ht-better-hyperv)
+[![downloads](https://img.shields.io/npm/dm/@huantian%2Fdsh-ht-better-hyperv?label=downloads)](https://www.npmjs.com/package/@huantian/dsh-ht-better-hyperv)
+[![license](https://img.shields.io/npm/l/@huantian%2Fdsh-ht-better-hyperv)](LICENSE)
+[![release](https://img.shields.io/github/v/release/HuanTian3365/dsh-ht-better-hyperv?label=release)](https://github.com/HuanTian3365/dsh-ht-better-hyperv/releases)
+[![platform](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)](https://learn.microsoft.com/virtualization/hyper-v-on-windows/)
+[![node](https://img.shields.io/node/v/@huantian%2Fdsh-ht-better-hyperv)](https://www.npmjs.com/package/@huantian/dsh-ht-better-hyperv)
+
 > Let the DeepSeek Harness agent drive Hyper-V virtual machines: list state, control lifecycle, run elevated PowerShell on the host, and run administrator PowerShell inside a guest.
 
 A DSH Host plugin registering eight `hyperv_*` tools. No MCP server, no skill, and no re-entering credentials on every conversation.

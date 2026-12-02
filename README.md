@@ -1,5 +1,12 @@
 # dsh-ht-better-hyperv
 
+[![npm](https://img.shields.io/npm/v/@huantian%2Fdsh-ht-better-hyperv?logo=npm&label=npm)](https://www.npmjs.com/package/@huantian/dsh-ht-better-hyperv)
+[![downloads](https://img.shields.io/npm/dm/@huantian%2Fdsh-ht-better-hyperv?label=downloads)](https://www.npmjs.com/package/@huantian/dsh-ht-better-hyperv)
+[![license](https://img.shields.io/npm/l/@huantian%2Fdsh-ht-better-hyperv)](LICENSE)
+[![release](https://img.shields.io/github/v/release/HuanTian3365/dsh-ht-better-hyperv?label=release)](https://github.com/HuanTian3365/dsh-ht-better-hyperv/releases)
+[![platform](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)](https://learn.microsoft.com/virtualization/hyper-v-on-windows/)
+[![node](https://img.shields.io/node/v/@huantian%2Fdsh-ht-better-hyperv)](https://www.npmjs.com/package/@huantian/dsh-ht-better-hyperv)
+
 > 让 DeepSeek Harness 的 agent 直接操作 Hyper-V 虚拟机：查看状态、控制开关机、在宿主机上提权执行、在客机内执行命令。
 
 一个 DSH Host plugin，注册 8 个 `hyperv_*` 工具。不需要装 MCP、不需要写 skill、不需要在每次对话里重新提供凭据。
