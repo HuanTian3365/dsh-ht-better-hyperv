@@ -1,6 +1,6 @@
 # 架构与实现要点
 
-> 面向维护者。用户文档见 [README](../README.md)。
+> 面向维护者。用户文档见 [README](../README.md)。English: [architecture.en.md](architecture.en.md)
 > 本文只记录**为什么这样做**和**哪些地方会咬人**，不重复 README 里的工具说明。
 
 ---

@@ -215,7 +215,7 @@ DSH 会话（受限令牌）
 ## 反馈与贡献
 
 - 问题与建议：[GitHub Issues](https://github.com/HuanTian3365/dsh-ht-better-hyperv/issues)
-- 本插件的文档分两份：README（用户向）与 [docs/architecture.md](docs/architecture.md)（维护者向）
+- 本插件的文档分两份：README（用户向）与 [docs/architecture.md](docs/architecture.md)（维护者向，另有 [English 版](docs/architecture.en.md)）
 
 ## 许可证
 

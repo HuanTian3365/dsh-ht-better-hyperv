@@ -142,7 +142,7 @@ Failures are classified by language-independent signals, so "no guest" is never 
 | Powered on but no responsive guest | `GUEST_UNAVAILABLE` | **Kept** — not a password problem |
 | Heartbeat fine, login refused | `AUTH_FAILED` | Cleared |
 
-Module layout, the pitfalls worth knowing, and the classification design live in [`docs/architecture.md`](docs/architecture.md) (Chinese).
+Module layout, the pitfalls worth knowing, and the classification design live in [`docs/architecture.en.md`](docs/architecture.en.md) ([中文](docs/architecture.md)).
 
 ---
 
@@ -165,7 +165,7 @@ The limit is **an agreement, not an enforced control**: the tool description res
 ### Credentials
 
 - Stored in plain text at `%DSH_HOME%\local-plugins-data\dsh-ht-better-hyperv\config.json`, editable by hand
-- **Not** placed in the harness-wide credential store — see [architecture.md §5](docs/architecture.md) for why
+- **Not** placed in the harness-wide credential store — see [architecture.en.md §5](docs/architecture.en.md) for why
 - If a user dictates a password in chat, that password is **already in the session log**; the plugin can only guarantee it does not reappear in later tool results
 
 ### Logging
@@ -211,7 +211,7 @@ Every call leaves a line in `logs\hyperv-*.log` with timing, exit code and error
 ## Contributing
 
 - Issues and suggestions: [GitHub Issues](https://github.com/HuanTian3365/dsh-ht-better-hyperv/issues)
-- Documentation is split: this README for users, [`docs/architecture.md`](docs/architecture.md) for maintainers
+- Documentation is split: this README for users, [`docs/architecture.en.md`](docs/architecture.en.md) for maintainers
 
 ## License
 
