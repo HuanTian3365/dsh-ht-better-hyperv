@@ -32,7 +32,8 @@
     "docs",
     "assets",
     "icon.svg",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "README.en.md"
   ],
   "engines": {
     "node": ">=20"
