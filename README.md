@@ -1,3 +1,5 @@
+<div align="center">
+
 # dsh-ht-better-hyperv
 
 [![npm](https://img.shields.io/npm/v/@huantian%2Fdsh-ht-better-hyperv?logo=npm&label=npm)](https://www.npmjs.com/package/@huantian/dsh-ht-better-hyperv)
@@ -7,42 +9,19 @@
 [![platform](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)](https://learn.microsoft.com/virtualization/hyper-v-on-windows/)
 [![node](https://img.shields.io/node/v/@huantian%2Fdsh-ht-better-hyperv)](https://www.npmjs.com/package/@huantian/dsh-ht-better-hyperv)
 
-> 让 DeepSeek Harness 的 agent 直接操作 Hyper-V 虚拟机：查看状态、控制开关机、在宿主机上提权执行、在客机内执行命令。
+让 DSH 的 agent 直接操作 Hyper-V 虚拟机：查看状态、控制开关机、在宿主机上提权执行、在客机内执行命令。
 
-一个 DSH Host plugin，注册 8 个 `hyperv_*` 工具。不需要装 MCP、不需要写 skill、不需要在每次对话里重新提供凭据。
+[English](README.en.md) · [更新日志](CHANGELOG.md) · [架构文档](docs/architecture.md)
 
----
+</div>
 
-## 功能概览
+## 关于项目
 
-| 工具 | 作用 | 需要客机 OS |
-|---|---|---|
-| `hyperv_vm_list` | 列出虚拟机：名称、电源状态、代次、CPU/内存、**客机心跳**、是否已存凭证 | ❌ |
-| `hyperv_vm_start` / `hyperv_vm_stop` / `hyperv_vm_restart` | 电源控制；`stop` 支持 `shutdown`（默认）与 `turnoff`（断电） | ❌ |
-| `hyperv_host_exec` | 在**宿主机**上以管理员身份执行 PowerShell | ❌ |
-| `hyperv_exec` | 在**客机**内以管理员身份执行 PowerShell | ✅ |
-| `hyperv_credential_set` / `hyperv_credential_clear` | 保存 / 删除某台 VM 的登录凭证（支持空密码） | ❌ |
+DSH 跑在 Windows 上时，想动 Hyper-V 一般得自己开管理员 PowerShell、拼 `Get-VM`，再想办法把命令送进客机。这个插件把这几步收成 8 个 `hyperv_*` 工具，agent 在对话里直接调用。
 
-### 能力分三层：取决于「是否需要客机操作系统」
+不需要额外装 MCP server，不需要写 skill，也不需要每次对话重新提供凭据。
 
-电源状态 `Running` 不等于系统在运行。**新建但还没装系统的虚拟机、正在开机的虚拟机、系统崩溃的虚拟机**，都仍然可以列出状态、开关机、修改配置；只有 `hyperv_exec` 需要客机里真的有一个活着的系统。
-
-### 两个执行工具的区别
-
-| | `hyperv_host_exec` | `hyperv_exec` |
-|---|---|---|
-| 在哪跑 | 宿主机 | 客机 |
-| 权限 | 提权到宿主管理员 | 客机内完整管理员（无 UAC） |
-| 需要客机系统 | 否 | **是** |
-| `workingDirectory` | 支持，默认用户主目录，**输出中回报实际目录** | 支持，未指定时继承远程会话目录，并回报实际目录 |
-| 超时行为 | 在提权进程**内部**计时，到点真正停止脚本 | 只限制宿主等待，**客机里的命令会继续跑完** |
-| 输出上限 | 200 000 字符，超出保留头尾并标注省略量 | 不截断 |
-
-超时差异不是缺陷：宿主机脚本由本插件启动，可以自己掐；客机命令跑在另一台机器里，宿主放弃等待不能撤销它。
-
----
-
-## 安装
+## 如何开始
 
 ### 方式一：从 npm 安装（推荐）
 
@@ -76,9 +55,9 @@ dsh plugin --profile <profile> add link:<本仓库绝对路径>
 
 在 **设置 → 插件** 里确认 `dsh-ht-better-hyperv` 已启用。工具会立刻出现在 agent 的工具列表里，无需重启。
 
----
+## 如何使用
 
-## 配置
+### 配置
 
 写在 profile 的 `cordis.patch.yml`：
 
@@ -93,9 +72,7 @@ dsh plugin --profile <profile> add link:<本仓库绝对路径>
 
 本插件**不声明 `Config` schema**：它以 `link:` 方式安装在 profile 之外，`@deepseek-ai/schemastery` 无法从其目录解析，没有构造 schema 的工具。为两个字段往依赖树加包不值得，因此改为激活时自行校验。代价是 DSH 设置界面里看不到这两项。
 
----
-
-## 使用
+### 典型任务
 
 典型的一次任务：
 
@@ -115,7 +92,32 @@ hyperv_host_exec(command="Get-VM | Select Name, State, Heartbeat")
 
 `hyperv_exec` 会自动启动关机的虚拟机，并等待客机心跳就绪——不需要手动先 `vm_start`。
 
----
+## 功能概览
+
+| 工具 | 作用 | 需要客机 OS |
+|---|---|---|
+| `hyperv_vm_list` | 列出虚拟机：名称、电源状态、代次、CPU/内存、**客机心跳**、是否已存凭证 | ❌ |
+| `hyperv_vm_start` / `hyperv_vm_stop` / `hyperv_vm_restart` | 电源控制；`stop` 支持 `shutdown`（默认）与 `turnoff`（断电） | ❌ |
+| `hyperv_host_exec` | 在**宿主机**上以管理员身份执行 PowerShell | ❌ |
+| `hyperv_exec` | 在**客机**内以管理员身份执行 PowerShell | ✅ |
+| `hyperv_credential_set` / `hyperv_credential_clear` | 保存 / 删除某台 VM 的登录凭证（支持空密码） | ❌ |
+
+### 能力分三层：取决于「是否需要客机操作系统」
+
+电源状态 `Running` 不等于系统在运行。**新建但还没装系统的虚拟机、正在开机的虚拟机、系统崩溃的虚拟机**，都仍然可以列出状态、开关机、修改配置；只有 `hyperv_exec` 需要客机里真的有一个活着的系统。
+
+### 两个执行工具的区别
+
+| | `hyperv_host_exec` | `hyperv_exec` |
+|---|---|---|
+| 在哪跑 | 宿主机 | 客机 |
+| 权限 | 提权到宿主管理员 | 客机内完整管理员（无 UAC） |
+| 需要客机系统 | 否 | **是** |
+| `workingDirectory` | 支持，默认用户主目录，**输出中回报实际目录** | 支持，未指定时继承远程会话目录，并回报实际目录 |
+| 超时行为 | 在提权进程**内部**计时，到点真正停止脚本 | 只限制宿主等待，**客机里的命令会继续跑完** |
+| 输出上限 | 200 000 字符，超出保留头尾并标注省略量 | 不截断 |
+
+超时差异不是缺陷：宿主机脚本由本插件启动，可以自己掐；客机命令跑在另一台机器里，宿主放弃等待不能撤销它。
 
 ## 工作方式
 
@@ -147,8 +149,6 @@ DSH 会话（受限令牌）
 | 心跳正常但登录被拒 | `AUTH_FAILED` | 清除 |
 
 实现细节、踩过的坑、模块职责见 [`docs/architecture.md`](docs/architecture.md)。
-
----
 
 ## 权限、隐私与安全边界
 
@@ -182,8 +182,6 @@ DSH 会话（受限令牌）
 
 **插件完全不联网**。所有操作都在本机完成。
 
----
-
 ## 重要限制
 
 - **`hyperv_exec` 只支持 Windows 客机**。PowerShell Direct 也支持 Linux，本插件未实现。
@@ -193,8 +191,6 @@ DSH 会话（受限令牌）
 - **每次调用约 2–6 秒**，因为每次都要启动一个提权进程；常驻通道尚未实现。
 - **凭证失效会自动清除**：仅在判定为 `AUTH_FAILED` 时删除；`GUEST_UNAVAILABLE` 与 `VM_NOT_RUNNING` 不会清除。
 - **`keepScripts: true` 会把含明文凭据的临时脚本留在系统临时目录**，仅排查时临时开启。
-
----
 
 ## 排查
 
@@ -210,13 +206,23 @@ DSH 会话（受限令牌）
 
 日志里能查到每次调用的耗时、退出码与错误码，排查时先看 `logs\hyperv-*.log`。
 
----
-
 ## 反馈与贡献
 
 - 问题与建议：[GitHub Issues](https://github.com/HuanTian3365/dsh-ht-better-hyperv/issues)
 - 本插件的文档分两份：README（用户向）与 [docs/architecture.md](docs/architecture.md)（维护者向，另有 [English 版](docs/architecture.en.md)）
 
-## 许可证
+## 项目授权
 
-[MIT](LICENSE)
+MIT，见 [LICENSE](LICENSE)。
+
+## 赞助作者
+
+如果这个插件省了你的时间，欢迎请作者喝杯咖啡。
+
+微信：扫码即可转账。
+
+![微信收款码](assets/wechat.png)
+
+支付宝：扫码即可转账。
+
+![支付宝收款码](assets/alipay.jpg)

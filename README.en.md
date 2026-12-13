@@ -1,3 +1,5 @@
+<div align="center">
+
 # dsh-ht-better-hyperv
 
 [![npm](https://img.shields.io/npm/v/@huantian%2Fdsh-ht-better-hyperv?logo=npm&label=npm)](https://www.npmjs.com/package/@huantian/dsh-ht-better-hyperv)
@@ -7,11 +9,86 @@
 [![platform](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows&logoColor=white)](https://learn.microsoft.com/virtualization/hyper-v-on-windows/)
 [![node](https://img.shields.io/node/v/@huantian%2Fdsh-ht-better-hyperv)](https://www.npmjs.com/package/@huantian/dsh-ht-better-hyperv)
 
-> Let the DeepSeek Harness agent drive Hyper-V virtual machines: list state, control lifecycle, run elevated PowerShell on the host, and run administrator PowerShell inside a guest.
+Drive Hyper-V virtual machines straight from a DSH agent: list state, control power, run elevated PowerShell on the host, and run administrator PowerShell inside a guest.
 
-A DSH Host plugin registering eight `hyperv_*` tools. No MCP server, no skill, and no re-entering credentials on every conversation.
+[中文](README.md) · [Changelog](CHANGELOG.md) · [Architecture](docs/architecture.en.md)
 
----
+</div>
+
+## About
+
+On Windows, driving Hyper-V normally means opening an administrator PowerShell, assembling `Get-VM` calls by hand, and finding a way to push commands into the guest. This plugin collapses those steps into eight `hyperv_*` tools the agent calls directly from a conversation.
+
+There is no MCP server to install, no skill to write, and no credential to re-enter for every session.
+
+## Getting started
+
+### From npm (recommended)
+
+```sh
+dsh plugin --profile <profile> add @huantian/dsh-ht-better-hyperv
+```
+
+Replace `<profile>` with your profile name (`desktop` for the Desktop app, usually `web` for the `dsh web` CLI).
+
+Prebuilt, so it installs without a build-approval step.
+
+### From GitHub
+
+```sh
+dsh plugin --profile <profile> add github:HuanTian3365/dsh-ht-better-hyperv
+```
+
+Use this to track the latest commit; it installs from source.
+
+### From a local checkout (link install, edits take effect immediately)
+
+```sh
+dsh plugin --profile <profile> add link:<absolute-path-to-this-repo>
+```
+
+For development: source and runtime share one directory, so a code change only needs a plugin reload.
+
+> ⚠️ A link install keeps the directory under a file watcher, so the directory **cannot be renamed** afterwards. To move it, uninstall, move, then reinstall.
+
+### After installing
+
+Confirm the plugin is enabled under **Settings → Plugins**. The tools appear in the agent's tool list immediately, no restart needed.
+
+## Usage
+
+### Configuration
+
+In the profile's `cordis.patch.yml`:
+
+```yaml
+- id: dsh-ht-better-hyperv
+  config:
+    elevateTimeoutMs: 120000   # elevated-process wait ceiling in ms; default 90000, minimum 5000
+    keepScripts: false         # keep temporary elevated scripts for debugging; default false
+```
+
+Invalid values fall back to the default and are logged; unknown keys are reported too.
+
+The plugin deliberately ships **no `Config` schema**: installed as a `link:` package outside the profile, `@deepseek-ai/schemastery` does not resolve from its directory. Rather than add a dependency for two fields, the same validation runs at activation — with the side effect that these two settings do not appear in the DSH settings UI.
+
+### A typical task
+
+```text
+1. hyperv_vm_list()
+2. hyperv_credential_set(vm="MyVM", username="Administrator")   # once; password may be blank
+3. hyperv_exec(vm="MyVM", command="Get-Date")
+4. hyperv_vm_stop(vm="MyVM", mode="shutdown")
+```
+
+Host-side work uses the other tool:
+
+```text
+hyperv_host_exec(command="Get-VMHostPartitionableGpu")
+hyperv_host_exec(command="Get-VM | Select Name, State, Heartbeat")
+```
+
+`hyperv_exec` starts a powered-off VM by itself and waits for the guest heartbeat — no manual `vm_start` step.
 
 ## Features
 
@@ -39,79 +116,6 @@ A `Running` VM is not a running operating system. A VM that was just created, ha
 | Output limit | 200 000 chars, head and tail kept with an omission notice | Not truncated |
 
 The timeout difference is mechanical, not a defect: a host script is started by this plugin and can be stopped by it; a guest command runs on another machine, and abandoning the wait does not cancel it.
-
----
-
-## Install
-
-### From npm (recommended)
-
-```sh
-dsh plugin --profile <profile> add @huantian/dsh-ht-better-hyperv
-```
-
-Replace `<profile>` with your profile name (`desktop` for the Desktop app, usually `web` for the `dsh web` CLI).
-
-Prebuilt, so it installs without a build-approval step.
-
-### From GitHub
-
-```sh
-dsh plugin --profile <profile> add github:HuanTian3365/dsh-ht-better-hyperv
-```
-
-Use this to track the latest commit; it installs from source.
-
-### From a local checkout (link install, edits take effect immediately)
-
-```sh
-dsh plugin --profile <profile> add link:<absolute-path-to-this-repo>
-```
-
-> ⚠️ A link install keeps the directory under a file watcher, so the directory **cannot be renamed** afterwards. To move it, uninstall, move, then reinstall.
-
-After installing, confirm the plugin is enabled under **Settings → Plugins**. The tools appear in the agent's tool list immediately, no restart needed.
-
----
-
-## Configuration
-
-In the profile's `cordis.patch.yml`:
-
-```yaml
-- id: dsh-ht-better-hyperv
-  config:
-    elevateTimeoutMs: 120000   # elevated-process wait ceiling in ms; default 90000, minimum 5000
-    keepScripts: false         # keep temporary elevated scripts for debugging; default false
-```
-
-Invalid values fall back to the default and are logged; unknown keys are reported too.
-
-The plugin deliberately ships **no `Config` schema**: installed as a `link:` package outside the profile, `@deepseek-ai/schemastery` does not resolve from its directory. Rather than add a dependency for two fields, the same validation runs at activation — with the side effect that these two settings do not appear in the DSH settings UI.
-
----
-
-## Usage
-
-A typical task:
-
-```text
-1. hyperv_vm_list()
-2. hyperv_credential_set(vm="MyVM", username="Administrator")   # once; password may be blank
-3. hyperv_exec(vm="MyVM", command="Get-Date")
-4. hyperv_vm_stop(vm="MyVM", mode="shutdown")
-```
-
-Host-side work uses the other tool:
-
-```text
-hyperv_host_exec(command="Get-VMHostPartitionableGpu")
-hyperv_host_exec(command="Get-VM | Select Name, State, Heartbeat")
-```
-
-`hyperv_exec` starts a powered-off VM by itself and waits for the guest heartbeat — no manual `vm_start` step.
-
----
 
 ## How it works
 
@@ -142,9 +146,7 @@ Failures are classified by language-independent signals, so "no guest" is never 
 | Powered on but no responsive guest | `GUEST_UNAVAILABLE` | **Kept** — not a password problem |
 | Heartbeat fine, login refused | `AUTH_FAILED` | Cleared |
 
-Module layout, the pitfalls worth knowing, and the classification design live in [`docs/architecture.en.md`](docs/architecture.en.md) ([中文](docs/architecture.md)).
-
----
+Module layout, the pitfalls worth knowing, and the classification design live in [`docs/architecture.en.md`](docs/architecture.en.md).
 
 ## Permissions, privacy and safety
 
@@ -178,8 +180,6 @@ The limit is **an agreement, not an enforced control**: the tool description res
 
 **The plugin makes no network requests.** Everything happens locally.
 
----
-
 ## Known limitations
 
 - **`hyperv_exec` supports Windows guests only.** PowerShell Direct also handles Linux; this plugin does not.
@@ -189,8 +189,6 @@ The limit is **an agreement, not an enforced control**: the tool description res
 - **Each call costs 2–6 seconds**, because each starts an elevated process; a persistent channel is not implemented yet.
 - **Credentials are cleared automatically only on `AUTH_FAILED`**; `GUEST_UNAVAILABLE` and `VM_NOT_RUNNING` keep them.
 - **`keepScripts: true` leaves temporary scripts containing plain-text credentials** in the system temp directory. Use it only while debugging.
-
----
 
 ## Troubleshooting
 
@@ -206,13 +204,23 @@ The limit is **an agreement, not an enforced control**: the tool description res
 
 Every call leaves a line in `logs\hyperv-*.log` with timing, exit code and error code — start there.
 
----
-
 ## Contributing
 
 - Issues and suggestions: [GitHub Issues](https://github.com/HuanTian3365/dsh-ht-better-hyperv/issues)
-- Documentation is split: this README for users, [`docs/architecture.en.md`](docs/architecture.en.md) for maintainers
+- Documentation is split: this README for users, [`docs/architecture.en.md`](docs/architecture.en.md) for maintainers (also available [in Chinese](docs/architecture.md))
 
 ## License
 
-[MIT](LICENSE)
+MIT, see [LICENSE](LICENSE).
+
+## Sponsor
+
+If this plugin saved you some time, you can buy the author a coffee.
+
+WeChat: scan the QR code to send a tip.
+
+![WeChat payment QR code](assets/wechat.png)
+
+Alipay: scan the QR code to send a tip.
+
+![Alipay payment QR code](assets/alipay.jpg)
