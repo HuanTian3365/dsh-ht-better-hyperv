@@ -2,6 +2,17 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 的结构，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.1.1] - 2026-12-14
+
+### 修复
+
+- **英文 README 现在会随包发布**：`files` 补上 `README.en.md`，此前 npm 包里只有中文 README。
+
+### 文档
+
+- 中英两份 README 按项目 README 规范重排：开头层（标题、徽标、一句话、文档跳转）与正文分节（关于项目、如何开始、如何使用、功能概览、项目授权、赞助作者）。
+- 新增 `assets/wechat.png`、`assets/alipay.jpg` 两张赞助二维码，README 用仓库内相对路径引用。
+
 ## [0.1.0] - 2026-11-28
 
 首个公开版本。8 个工具，宿主机与客机两套执行通道，本地凭据与操作日志。
